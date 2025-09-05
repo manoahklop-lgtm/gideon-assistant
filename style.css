@@ -1,0 +1,156 @@
+/* Gideon-style blue holographic HUD */
+:root {
+  --bg: radial-gradient(1200px 800px at 50% 10%, #071d2f 0%, #031017 60%, #00060b 100%);
+  --neon: #23b0ff;
+  --neon-soft: rgba(35, 176, 255, 0.35);
+  --text: #d8f1ff;
+  --muted: #8cbcd9;
+  --panel: rgba(10, 25, 40, 0.6);
+  --border: rgba(35,176,255,0.2);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+#app {
+  display: grid;
+  gap: 24px;
+  width: min(1100px, 100%);
+  grid-template-columns: 1fr;
+}
+
+.hud {
+  position: relative;
+  height: 340px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(15,35,55,0.5), rgba(8,20,35,0.4));
+  overflow: hidden;
+  box-shadow: 0 0 80px rgba(35,176,255,0.08) inset;
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.center h1 {
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  filter: drop-shadow(0 0 12px var(--neon-soft));
+  margin: 0;
+}
+
+.center p { color: var(--muted); margin: 0; }
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--neon-soft);
+  animation: spin 20s linear infinite;
+  filter: drop-shadow(0 0 12px var(--neon-soft));
+}
+
+.ring-1 { width: 80vmin; height: 80vmin; top: -20vmin; left: calc(50% - 40vmin); }
+.ring-2 { width: 60vmin; height: 60vmin; top: -10vmin; left: calc(50% - 30vmin); animation-duration: 30s; }
+.ring-3 { width: 40vmin; height: 40vmin; top: 0vmin; left: calc(50% - 20vmin); animation-duration: 40s; }
+
+.pulse {
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle, rgba(35,176,255,0.06), transparent 60%);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.mic-indicator {
+  position: absolute;
+  width: 14px; height: 14px;
+  right: 12px; top: 12px;
+  border-radius: 50%;
+  background: #0a3;
+  box-shadow: 0 0 8px rgba(0,255,140,0.7);
+  transition: background .2s, box-shadow .2s;
+}
+.mic-indicator.listening {
+  background: #f33;
+  box-shadow: 0 0 10px rgba(255,60,60,0.9);
+}
+
+.panel {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 16px;
+  backdrop-filter: blur(6px);
+}
+
+.chat {
+  height: 320px;
+  overflow: auto;
+  padding: 8px;
+  display: grid;
+  gap: 8px;
+}
+
+.msg {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  max-width: 80%;
+  backdrop-filter: blur(2px);
+}
+.user { justify-self: end; background: rgba(35,176,255,0.07); }
+.bot  { justify-self: start; background: rgba(6,20,34,0.6); }
+
+.controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  margin-top: 8px;
+}
+.controls input {
+  width: 100%; padding: 10px 12px;
+  border-radius: 12px; border: 1px solid var(--border);
+  background: rgba(0,0,0,0.2); color: var(--text);
+}
+
+.controls button {
+  border: 1px solid var(--border);
+  background: rgba(35,176,255,0.08);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.toggles {
+  display: flex; gap: 16px; margin-top: 8px;
+  color: var(--muted);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: .5; }
+  50% { opacity: 1; }
+}
+
+@media (max-width: 700px) {
+  .hud { height: 280px; }
+}
