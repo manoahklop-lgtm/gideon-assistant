@@ -1,0 +1,25 @@
+{
+  "name": "gideon-assistant",
+  "version": "1.0.0",
+  "description": "A Gideon (CW The Flash)-styled voice assistant UI that chats via an API.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development node server.js"
+  },
+  "keywords": [
+    "gideon",
+    "voice",
+    "assistant",
+    "chat",
+    "web"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  }
+}
